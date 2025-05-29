@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits - Gerador de Servidor Privado</title>
+    <style>
+        body {
+            background-color: #23272a;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background-color: #2c2f33;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px black;
+        }
+        .header {
+            text-align: center;
+        }
+        .header img {
+            width: 100px;
+        }
+        .header h1 {
+            margin-top: 10px;
+        }
+        .game-image {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .input-box {
+            margin-top: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .generate-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #43b581;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .generate-btn:hover {
+            background-color: #3ba473;
+        }
+        .result {
+            margin-top: 20px;
+            background-color: #99aab5;
+            color: #2c2f33;
+            padding: 10px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Roblox_Logo_2022.png" alt="Roblox">
+            <h1>Blox Fruits</h1>
+            <p>Gerador de Servidor Privado</p>
+        </div>
+        <img class="game-image" src="https://tr.rbxcdn.com/69f4a089e6f95f0d57c20a5d7b0e0815/768/432/Image/Png" alt="Blox Fruits">
+
+        <div class="input-box">
+            <label>Digite seu nome de usuário Roblox:</label>
+            <input type="text" id="username" placeholder="Ex: SeuNome123">
+            <button class="generate-btn" onclick="generateServer()">Gerar Servidor Privado</button>
+        </div>
+
+        <div class="result" id="result">
+            🎉 Servidor Privado Gerado com Sucesso!<br>
+            Código VIP: <b id="serverCode"></b>
+        </div>
+    </div>
+
+    <script>
+        function generateServer() {
+            const username = document.getElementById('username').value;
+            const result = document.getElementById('result');
+            const serverCode = document.getElementById('serverCode');
+
+            if (username.trim() === "") {
+                alert("Por favor, digite seu nome de usuário Roblox.");
+                return;
+            }
+
+            const code = "VIP-" + Math.random().toString(36).substr(2, 8).toUpperCase();
+
+            serverCode.textContent = code;
+            result.style.display = "block";
+        }
+    </script>
+</body>
+</html>
